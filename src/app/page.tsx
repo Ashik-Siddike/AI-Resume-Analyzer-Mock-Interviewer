@@ -253,7 +253,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col font-sans">
+    <div className={`relative flex flex-col font-sans ${step === 'upload' ? 'h-screen overflow-hidden' : 'min-h-screen'}`}>
       {/* Visual background glows */}
       <div className="glow-bg glow-indigo"></div>
       <div className="glow-bg glow-cyan"></div>
@@ -265,10 +265,9 @@ export default function Home() {
             <Brain className="h-6 w-6 text-indigo-500" />
             <span className="font-extrabold text-lg tracking-tight">Intervue<span className="text-gradient">AI</span></span>
           </div>
-          <div className="text-xs text-zinc-500 font-mono flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Auto-API Rotation Active
-          </div>
+          <a href="https://ashiksiddike.com" target="_blank" className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 font-mono">
+            ashiksiddike.com &rarr;
+          </a>
         </div>
       </header>
 
@@ -605,8 +604,8 @@ export default function Home() {
         )}
       </main>
 
-      <footer className="py-6 px-6 text-center border-t border-white/5 text-xs text-zinc-600 mt-12 bg-[#07090e]/40">
-        <p>&copy; 2026 IntervueAI SaaS Platform. Built using Next.js & Google Gemini. All Rights Reserved.</p>
+      <footer className={`py-4 px-6 text-center border-t border-white/5 text-xs text-zinc-600 bg-[#07090e]/40 ${step === 'upload' ? 'mt-4' : 'mt-12'}`}>
+        <p>&copy; 2026 IntervueAI. All Rights Reserved.</p>
       </footer>
     </div>
   );
